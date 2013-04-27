@@ -16,7 +16,7 @@ Proposed Implementation
 
 `dinput`
 -----------------------
-A `dirac-wms-job-get-input` and `dirac-wms-job-get-jdl`
+A `dirac-wms-job-get-input` and `dirac-wms-job-get-jdl` equivalent.
 ```
 $ dinput -h
   Retrieve input sandbox of DIRAC jobs
@@ -39,7 +39,7 @@ Options:
 
  `dkill`
 -----------------------
-A `dirac-wms-job-kill` and `dirac-wms-job-delete` equivalent
+A `dirac-wms-job-kill` and `dirac-wms-job-delete` equivalent.
 
 ```
 $ dkill -h
@@ -63,7 +63,7 @@ Options:
 
 `doutput`
 -----------------------
-`dirac-wms-job-get-output` and `dirac-wms-job-get-output-data` equivalent
+`dirac-wms-job-get-output` and `dirac-wms-job-get-output-data` equivalent.
 ```
 $ doutput -h
   Retrieve output sandbox for a DIRAC job
