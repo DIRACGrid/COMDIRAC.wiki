@@ -7,9 +7,9 @@ Last Modified: 2013-04-27
 Motivation
 ===========
 
-Job management for end users shoul be as straightforward as possible.
+Job management for end users should be as straightforward as possible.
 
-As with other aspects of COMDIRAC *DCommands*, it is achieved with configurable default behaviour. These default are said *configurable* by using Dcommands session options, with profile configuration in `~/.dirac/dcommands.conf` or by using the `dsetenv` command.
+As with other aspects of COMDIRAC *DCommands*, it is achieved with configurable default behaviour. These defaults are said *configurable* by using Dcommands session options, with profile configuration in `~/.dirac/dcommands.conf` or by using the `dsetenv` command.
 
 Proposed Implementation
 =======================
