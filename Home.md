@@ -6,4 +6,4 @@ Comming soon...
 
 # Request for comments
 
-[COMDIRAC Requests For Comments](COMDIRAC Requests For Comments)
+[COMDIRAC Requests For Comments](COMDIRAC-Requests-For-Comments)
