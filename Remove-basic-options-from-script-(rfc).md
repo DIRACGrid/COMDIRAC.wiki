@@ -16,7 +16,7 @@ General options:
   -h   --help            : Shows this help 
 ```
 
-In the COMDIRAC DCommands context, it generally doesn't fit user needs, apart from the `-h` option which is obviously important. For example, it is quite unlikely that a DCommands user would want to connect with the server certificate (`-d` option), or use the debug mode.
+In the COMDIRAC DCommands context, it generally doesn't fit user needs, apart from the `-h` option which is obviously important. For example, it is quite unlikely that a DCommands user would want to connect with the server certificate (`-c` option), or use the debug mode.
  
 In the meantime, `-o`, `-s`, `-d` short options would be evidently useful in some DCommands scripts options. Think of `-d` and `-s` for `drepl` command.
 
