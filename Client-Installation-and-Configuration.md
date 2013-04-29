@@ -1,0 +1,88 @@
+In order to make use of DIRAC and COMDIRAC, you have to install a DIRAC client with support for COMDIRAC extension.
+
+Guidelines for installation of a DIRAC client can be found [here](https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallation). In order to take advantage of COMDIRAC commands, you only have to add an option in the `dirac-install` step:
+```
+$ ./dirac-install -V gridfr -e COMDIRAC
+```
+Then, follow DIRAC client installation instructions to the end.
+
+# COMDIRAC Client Configuration
+
+Second thing to do, is to configure your user's defaults. You can use `dconfig` command to fill a minimal configuration file:
+```
+$ dconfig --minimal
+```
+It will be located in `~/.dirac/dcommands.conf` and will look like:
+```INI
+[global]
+default_profile = dirac_user
+
+[dirac_user]
+group_name = dirac_user
+home_dir = /
+default_se = DIRAC-USER
+```
+This setup is not very useful, but allows you to run other COMDIRAC commands.
+
+The main idea behind this configuration file is that users can record several profiles, each with its own default settings. In many DIRAC instance, users belong to several groups/VOs. You may want to create at least one profile for your daily work. Here is an example profile one can add to its `~/.dirac/dcommnands.conf`:
+```INI
+[fg]
+group_name = fvo.france-grilles.fr
+home_dir = /vo.france-grilles/user/p/pgay
+default_se = DIRAC-USER
+```
+You can make this profile your default, by setting it in the `global` section:
+```INI
+[global]
+default_profile = fg
+```
+There are many other options to configure in the `dcommands.conf` file. We will see some of them in the following.
+
+Additionnally, you can easily see the content of your `dcommands.conf` with `dconfig` command.
+
+# Session Initialization
+
+With your configuration file set, you can now initialize a COMDIRAC session:
+```
+$ dinit
+Enter Certificate password:
+subject      : /O=GRID-FR/C=FR/O=BORDEAUXI/OU=DRIMM/CN=Pierre Gay/CN=proxy
+issuer       : /O=GRID-FR/C=FR/O=BORDEAUXI/OU=DRIMM/CN=Pierre Gay
+identity     : /O=GRID-FR/C=FR/O=BORDEAUXI/OU=DRIMM/CN=Pierre Gay
+timeleft     : 23:59:59
+DIRAC group  : frangrilles_user
+path         : /tmp/x509up_u1000
+username     : pgay
+properties   : NormalUser
+```
+This command initializes a proxy, as this was done in the [DIRAC Client Installation procedure](https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallation). The `dinit` commands does one other thing. It creates a COMDIRAC session. You can see it as a shell environment variables set dedicated to your COMDIRAC session.
+
+The COMDIRAC session are copied from `dcommands.conf` profile into your environment. You can look what's stored in your current session with:
+```
+$ dgetenv
+default_se=DIRAC-USER
+cwd=/vo.france-grilles.fr/user/p/pgay
+profile_name=frangrilles_user
+home_dir=/vo.france-grilles.fr/user/p/pgay
+group_name=frangrilles_user
+```
+You can see that a couple of options were added to the original profile options by `dinit`.
+* `profile_name` helps you to remember what profile is currently loaded.
+* `cwd` comes from `home_dir` and is your File Catalog current working directory (we will learn about this in the following).
+
+# Session manipulation
+
+At any moment after `dinit` you can see what's in your session options with `dgetenv`. You can also look for a specific option value. For example:
+```
+$ dgetenv profile_name
+frangrilles_user
+```
+
+Using `dsetenv`, you can also modify session options. For example, if we want to change the value of `default_se`, we can do:
+```
+$ dgetenv default_se
+DIRAC-USER
+$ dsetenv default_se=M3PEC-disk
+$ dgetenv default_se
+M3PEC-disk
+```
