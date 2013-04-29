@@ -24,14 +24,14 @@ default_se = DIRAC-USER
 ```
 This setup is not very useful, but allows you to run other COMDIRAC commands.
 
-The main idea behind this configuration file is that users can record several profiles, each with its own default settings. In many DIRAC instance, users belong to several groups/VOs. You may want to create at least one profile for your daily work. Here is an example profile one can add to its `~/.dirac/dcommnands.conf`:
+The main idea behind this configuration file is that users can record several profiles, each with its own default settings. In many DIRAC instance, users belong to several groups/VOs. You may want to create at least one profile for your daily work. Here is an example `[fg]` profile one can add to its `~/.dirac/dcommnands.conf`:
 ```INI
 [fg]
 group_name = fvo.france-grilles.fr
 home_dir = /vo.france-grilles/user/p/pgay
 default_se = DIRAC-USER
 ```
-You can make this profile your default, by setting it in the `global` section:
+You can make this profile your default, by setting it in the `[global]` section:
 ```INI
 [global]
 default_profile = fg
