@@ -2,7 +2,7 @@ COMDIRAC provide a complete set of commands for Data manipulation through the DI
 
 # DCommands Working Directory
 
-After [Session Initialization](wiki/Client-Installation-and-Configuration#session-initialization), your environment has a working directory option used to store the path inside the FileCatalog you can use to specify relative paths. These relative paths aren't to be confused with relative paths from your operating shell.
+After [Session Initialization](Client-Installation-and-Configuration#session-initialization), your environment has a working directory option used to store the path inside the FileCatalog you can use to specify relative paths. These relative paths aren't to be confused with relative paths from your operating shell.
 
 THere are two commands associated with your FileCatalog working directory:
 * `dpwd` - same as shell `pwd` commands for FileCatalog context
