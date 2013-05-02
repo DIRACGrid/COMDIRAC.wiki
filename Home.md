@@ -2,7 +2,8 @@ Welcome to the COMDIRAC wiki!
 
 # Tutorials
 
-Comming soon...
+* [Client Installation and Configuration](wiki/Client-Installation-and-Configuration)
+
 
 # Request for comments
 
