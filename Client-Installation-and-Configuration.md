@@ -22,21 +22,26 @@ group_name = dirac_user
 home_dir = /
 default_se = DIRAC-USER
 ```
-This setup is not very useful, but allows you to run other COMDIRAC commands.
+This setup is not very useful yet, but allows you to run other COMDIRAC commands.
 
 The main idea behind this configuration file is that users can record several profiles, each with its own default settings. In many DIRAC instance, users belong to several groups/VOs. You may want to create at least one profile for your daily work. Here is an example `[fg]` profile one can add to its `~/.dirac/dcommnands.conf`:
 ```INI
 [fg]
 group_name = fvo.france-grilles.fr
 home_dir = /vo.france-grilles/user/p/pgay
-default_se = DIRAC-USER
 ```
 You can make this profile your default, by setting it in the `[global]` section:
 ```INI
 [global]
 default_profile = fg
 ```
-There are many other options to configure in the `dcommands.conf` file. We will see some of them in the following.
+You can also ask `dconfig` command to generate very basic profiiles based on DIRAC groups you belong to:
+```
+dconfig --guess
+```
+This will create a profile for each of your groups. You can then customize each profile following your needs.
+
+There are many options to configure in the `dcommands.conf` file. We will see some of them in the following.
 
 Additionnally, you can easily see the content of your `dcommands.conf` with `dconfig` command.
 
@@ -57,18 +62,23 @@ properties   : NormalUser
 ```
 This command initializes a proxy, as this was done in the [DIRAC Client Installation procedure](https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallation). The `dinit` commands does one other thing. It creates a COMDIRAC session. You can see it as a shell environment variables set dedicated to your COMDIRAC session.
 
-The COMDIRAC session are copied from `dcommands.conf` profile into your environment. You can look what's stored in your current session with:
+The COMDIRAC session are copied from `dcommands.conf` `[global]` section into your environment. Then, options from the profile you chose are in turn copied into your environment. This means that you can put in the `[global]` section a set options shared by all profiles (unless overriden in the profile section itself).
+
+You can look what's stored in your current session with:
 ```
 $ dgetenv
+default_profile = fg
 default_se=DIRAC-USER
 cwd=/vo.france-grilles.fr/user/p/pgay
 profile_name=frangrilles_user
 home_dir=/vo.france-grilles.fr/user/p/pgay
 group_name=frangrilles_user
 ```
+
 You can see that a couple of options were added to the original profile options by `dinit`.
 * `profile_name` helps you to remember what profile is currently loaded.
 * `cwd` comes from `home_dir` and is your File Catalog current working directory (we will learn about this in the following).
+* `default_profile` comes from the `[global]` section.
 
 # Session manipulation
 
@@ -78,7 +88,7 @@ $ dgetenv profile_name
 frangrilles_user
 ```
 
-Using `dsetenv`, you can also modify session options. For example, if we want to change the value of `default_se`, we can do:
+Using `dsetenv`, you can modify session options. For example, if we want to change the value of `default_se`, we can do:
 ```
 $ dgetenv default_se
 DIRAC-USER
