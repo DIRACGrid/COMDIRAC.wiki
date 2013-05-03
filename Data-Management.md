@@ -76,3 +76,105 @@ $ drmdir tutorial
 lfn: /vo.france-grilles.fr/user/p/pgay/tutorial
 Directory /vo.france-grilles.fr/user/p/pgay/tutorial removed from the catalog
 ```
+
+# Downloading/Uploading Files From/To DIRAC
+
+To send files from your local computer to File Catalog and Storage Elements, use the `dput` command. `dget` command allows you to get files back from the grid to your client.
+
+* `dput` - works like a kind of `scp` command (in the local->remote direction):
+ * `dput <local-source-path> [<lfn-destination-file-or-directory>]`
+ * or `dput <local-source-path>... <lfn-destination-directory>`
+* `dget` - works in the opposite direction (remote->local):
+ * `dget <lfn-source-path>`
+ * `dget <lfn-source-path>... <local-destination-directory>`
+
+
+Note that if you are using multiple source arguments in `dput` or `dget`, you *have* to give a destination directory argument.
+
+Examples:
+```bash
+$ # suppose you have a file named "file1" in your local working directory
+$ dmkdir tutorial
+$ dcd tutorial
+$ # register file1 to DIRAC File Catalog using default Storage Element
+$ dput file1
+File /vo.france-grilles.fr/user/p/pgay/tutorial/file1 successfully uploaded to the DIRAC-USER SE
+$ dls -l
+/vo.france-grilles.fr/user/p/pgay/tutorial:
+-rwxrwxr-x 0 pgay frangrilles_user 6 2013-05-03 20:26:17 file1
+$ # get file1 back
+$ dget file1 /tmp/
+File /vo.france-grilles.fr/user/p/pgay/tutorial/file1 successfully downloaded
+$ # compare initial and download file
+$ cmp file1 /tmp/file1
+$ # now, try with multiple files
+$ dput file2 file3
+File /vo.france-grilles.fr/user/p/pgay/tutorial/file3 successfully uploaded to the DIRAC-USER SE
+$ # wrong! dput command has sent file2(local) to file3(FC)
+$ # let's remove file3(FC)
+$ drm file3
+$ # good syntax: use lfn relative path to destination directory
+$ dput file2 file3 ./
+File /vo.france-grilles.fr/user/p/pgay/tutorial/file2 successfully uploaded to the DIRAC-USER SE
+File /vo.france-grilles.fr/user/p/pgay/tutorial/file3 successfully uploaded to the DIRAC-USER SE
+$ # error: try to overwrite file3(FC)
+$ dput file3
+putAndRegister: This file GUID already exists for another file. Please remove it and try again. True
+Error: putAndRegister: This file GUID already exists for another file. Please remove it and try again. True
+$ dls -l
+/vo.france-grilles.fr/user/p/pgay/tutorial:
+-rwxrwxr-x 0 pgay frangrilles_user  6 2013-05-03 20:26:17 file1
+-rwxrwxr-x 0 pgay frangrilles_user  8 2013-05-03 20:42:39 file2
+-rwxrwxr-x 0 pgay frangrilles_user 10 2013-05-03 20:42:41 file3
+$ # now download all files at once
+$ dget file1 file2 file3 /tmp
+File /vo.france-grilles.fr/user/p/pgay/tutorial/file1 successfully downloaded
+File /vo.france-grilles.fr/user/p/pgay/tutorial/file2 successfully downloaded
+File /vo.france-grilles.fr/user/p/pgay/tutorial/file3 successfully downloaded
+$ # succeeded: local /tmp/file1 was overwritten
+```
+
+As you have noticed, we also introduced a `drm` command that can delete files from the FileCatalog and all Storage Elements where it is put.
+
+# Destination Storage Element
+
+In the last example, we used `dput` with the default Storage Element. This can be overidden with `dput --destination-se=SOME-SE-disk` on the commandline or also by setting `destination_se` session option:
+```
+$ dsetenv default_se=SOME-SE-disk
+```
+
+Or alternatively in the profile configuration by editing `~/.dirac/dcommands.conf`
+
+# File replication
+
+One of the powerfull features of Grid middlewares and more specifically DIRAC is to allow users to register files in a central Catalog and store several copies of these files in different server worldwide.
+
+DCommands provide an easy way to make replicas of a file already registered in the Fle Catalog:
+```bash
+$ # register a new file and store it in a LCG SE
+$ dput -D MSFG-disk file4
+File /vo.france-grilles.fr/user/p/pgay/tutorial/file4 successfully uploaded to the MSFG-disk SE
+# replicate this file to another SE
+$ drepl -D M3PEC-disk file4
+{'Failed': {},
+ 'Successful': {'/vo.france-grilles.fr/user/p/pgay/tutorial/file4': {'register': 0.37358498573303223,
+                                                                     'replicate': 16.705672979354858}}}
+File /vo.france-grilles.fr/user/p/pgay/tutorial/file4 successfully replicated to the M3PEC-disk SE
+$ # list file replicas
+$ dreplicas file4
+lfn: /vo.france-grilles.fr/user/p/pgay/tutorial/file4
+M3PEC-disk      srm://se0.m3pec.u-bordeaux1.fr:8446/srm/managerv2?SFN=/dpm/m3pec.u-bordeaux1.fr/home/vo.france-grilles.fr/user/p/pgay/tutorial/file4
+MSFG-disk       srm://lptadpmsv.msfg.fr:8446/srm/managerv2?SFN=/dpm/msfg.fr/home/vo.france-grilles.fr/user/p/pgay/tutorial/file4
+$ # or mix dls output with list of replicas for each file
+$ dls -L
+/vo.france-grilles.fr/user/p/pgay/tutorial:
+-rwxrwxr-x 0 pgay frangrilles_user    6 2013-05-03 20:26:17 file1
+   DIRAC-USER      dips://ccdirac04.in2p3.fr:9148/DataManagement/StorageElement/vo.france-grilles.fr/user/p/pgay/tutorial/file1
+-rwxrwxr-x 0 pgay frangrilles_user    8 2013-05-03 20:42:39 file2
+   DIRAC-USER      dips://ccdirac04.in2p3.fr:9148/DataManagement/StorageElement/vo.france-grilles.fr/user/p/pgay/tutorial/file2
+-rwxrwxr-x 0 pgay frangrilles_user   10 2013-05-03 20:42:41 file3
+   DIRAC-USER      dips://ccdirac04.in2p3.fr:9148/DataManagement/StorageElement/vo.france-grilles.fr/user/p/pgay/tutorial/file3
+-rwxrwxr-x 0 pgay frangrilles_user    8 2013-05-03 22:29:38 file4
+   M3PEC-disk      srm://se0.m3pec.u-bordeaux1.fr:8446/srm/managerv2?SFN=/dpm/m3pec.u-bordeaux1.fr/home/vo.france-grilles.fr/user/p/pgay/tutorial/file4
+   MSFG-disk       srm://lptadpmsv.msfg.fr:8446/srm/managerv2?SFN=/dpm/msfg.fr/home/vo.france-grilles.fr/user/p/pgay/tutorial/file4
+```
