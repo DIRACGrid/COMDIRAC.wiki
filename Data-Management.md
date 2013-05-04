@@ -143,7 +143,7 @@ In the last example, we used `dput` with the default Storage Element. This can b
 $ dsetenv default_se=SOME-SE-disk
 ```
 
-Or alternatively in the profile configuration by editing `~/.dirac/dcommands.conf`
+Or if you want to modify `default_se` for future sessions, set it in the profile configuration by editing `~/.dirac/dcommands.conf`.
 
 # File replication
 
