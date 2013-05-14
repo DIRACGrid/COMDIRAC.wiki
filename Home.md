@@ -3,7 +3,7 @@ Welcome to the COMDIRAC wiki!
 # Tutorials
 
 * [Client Installation and Configuration](wiki/Client-Installation-and-Configuration)
-
+* [Data Management](wiki/Data-Management)
 
 # Request for comments
 
