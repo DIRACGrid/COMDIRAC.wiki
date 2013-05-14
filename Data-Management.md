@@ -212,3 +212,24 @@ $ # ok
 ```
 
 **Note:** At the moment, there is no "recursive" options for `drm` or `drmdir`. 
+
+# Managing ACLs
+
+`dls -l` commands displays a UNIX-like set of permissions for each listed file or directory.
+
+These permissions can be changed with the `dchmod` command:
+```bash
+$ dls -l
+/vo.france-grilles.fr/user/p/pgay/tutorial:
+-rwxrwxr-x 0 pgay frangrilles_user  6 2013-05-03 20:26:17 file1
+-rwxrwxr-x 0 pgay frangrilles_user  8 2013-05-03 20:42:39 file2
+-rwxrwxr-x 0 pgay frangrilles_user 10 2013-05-03 20:42:41 file3
+$ # restrict access to some file
+$ dchmod 700 file3
+$ dls -l
+/vo.france-grilles.fr/user/p/pgay/tutorial:
+-rwxrwxr-x 0 pgay frangrilles_user  6 2013-05-03 20:26:17 file1
+-rwxrwxr-x 0 pgay frangrilles_user  8 2013-05-03 20:42:39 file2
+-rwx------ 0 pgay frangrilles_user 10 2013-05-14 14:20:08 file3
+```
+
