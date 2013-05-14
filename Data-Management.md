@@ -1,3 +1,5 @@
+**Work in Progress**
+
 COMDIRAC provide a complete set of commands for Data manipulation through the DIRA FileCatalog (FC).
 
 # DCommands Working Directory
@@ -178,3 +180,35 @@ $ dls -L
    M3PEC-disk      srm://se0.m3pec.u-bordeaux1.fr:8446/srm/managerv2?SFN=/dpm/m3pec.u-bordeaux1.fr/home/vo.france-grilles.fr/user/p/pgay/tutorial/file4
    MSFG-disk       srm://lptadpmsv.msfg.fr:8446/srm/managerv2?SFN=/dpm/msfg.fr/home/vo.france-grilles.fr/user/p/pgay/tutorial/file4
 ```
+
+# File Removal
+
+One can remove files from the File Catalog and all associated replicas:
+```bash
+$ dls -L
+/vo.france-grilles.fr/user/p/pgay/tutorial:
+drm-rwxrwxr-x 0 pgay frangrilles_user    6 2013-05-03 20:26:17 file1
+   DIRAC-USER      dips://ccdirac04.in2p3.fr:9148/DataManagement/StorageElement/vo.france-grilles.fr/user/p/pgay/tutorial/file1
+-rwxrwxr-x 0 pgay frangrilles_user    8 2013-05-03 20:42:39 file2
+   DIRAC-USER      dips://ccdirac04.in2p3.fr:9148/DataManagement/StorageElement/vo.france-grilles.fr/user/p/pgay/tutorial/file2
+-rwxrwxr-x 0 pgay frangrilles_user   10 2013-05-03 20:42:41 file3
+   DIRAC-USER      dips://ccdirac04.in2p3.fr:9148/DataManagement/StorageElement/vo.france-grilles.fr/user/p/pgay/tutorial/file3
+-rwxrwxr-x 0 pgay frangrilles_user    8 2013-05-03 22:29:38 file4
+   M3PEC-disk      srm://se0.m3pec.u-bordeaux1.fr:8446/srm/managerv2?SFN=/dpm/m3pec.u-bordeaux1.fr/home/vo.france-grilles.fr/user/p/pgay/tutorial/file4
+   MSFG-disk       srm://lptadpmsv.msfg.fr:8446/srm/managerv2?SFN=/dpm/msfg.fr/home/vo.france-grilles.fr/user/p/pgay/tutorial/file4
+$
+$ # remove some file
+$ drm file4
+$ # check FC again
+$ dls -L
+/vo.france-grilles.fr/user/p/pgay/tutorial:
+-rwxrwxr-x 0 pgay frangrilles_user    6 2013-05-03 20:26:17 file1
+   DIRAC-USER      dips://ccdirac04.in2p3.fr:9148/DataManagement/StorageElement/vo.france-grilles.fr/user/p/pgay/tutorial/file1
+-rwxrwxr-x 0 pgay frangrilles_user    8 2013-05-03 20:42:39 file2
+   DIRAC-USER      dips://ccdirac04.in2p3.fr:9148/DataManagement/StorageElement/vo.france-grilles.fr/user/p/pgay/tutorial/file2
+-rwxrwxr-x 0 pgay frangrilles_user   10 2013-05-03 20:42:41 file3
+   DIRAC-USER      dips://ccdirac04.in2p3.fr:9148/DataManagement/StorageElement/vo.france-grilles.fr/user/p/pgay/tutorial/file3
+$ # ok
+```
+
+**Note:** At the moment, there is no "recursive" options for `drm` or `drmdir`. 
