@@ -13,7 +13,7 @@ $ dsub /bin/hostname
 ```
 The `dsub` command has done two things:
 * build a JDL formatted file describing your job
-* submit this JDL to the DIRAC WMS
+* submit this JDL to the DIRAC WMS, along with needed files (executable, eventually input sanbox, ...)
 
 When the job is submitted, `dsub` prints its JobID on the terminal.
 
@@ -27,7 +27,7 @@ $ dstat
 
 Here, we see the only active job we just submitted described by a list of fields.
 
-If you don't see any job in the list, it is probably because the job we just launched is already finished. Actually, since we sent a fairly short command, it may be finished shortly anyway. To print inactive jobs too, you can add the `-a` option to `dstat`:
+If you don't see any job in the list, it is probably because the job we just launched is already finished. Actually, since we sent a fairly simple command, it may be finished shortly anyway. To print inactive jobs too, you can add the `-a` option to `dstat`:
 ```bash
  JobID  Owner JobName    OwnerGroup    JobGroup      Site       Status    MinorStatus       SubmissionTime    
 ------- ----- ------- ---------------- -------- --------------- ------ ------------------ ------------------- 
@@ -36,3 +36,38 @@ If you don't see any job in the list, it is probably because the job we just lau
 ```
 Here, we see a list of recent jobs (10 day by default, but you can change this with the `--jobDate` command line option).
 
+Back to the `dsub` command. In the previous example, we used `/bin/hostname` as an argument. The first argument to `dsub` is the executable, optionnally followed by executable's arguments. There are a few things to note about the executable and its arguments:
+* `dsub` will send executable file within the InpusSandbox if it is a relative path (not beginning wuth `/`), or if the `--ForceExecUpload` flag is used. Otherwise, an absolute path indicates that the (eventually) locally present command will be used on the Grid Worker Node.
+* You may want to issue a command with arguments that begin with `-` ot `--`. Without precaution, `dsub` will try to parse them as its own arguments. To avoid this, you can place `--` alone before the executable's options on the commandline. Example:
+```bash
+$ dsub /bin/hostname -f
+Error when parsing command line arguments: option -f not recognized 
+  Submit jobs to DIRAC WMS
+Usage:
+  dsub [option|cfgfile] [executable [--] [arguments...]]
+Arguments:
+... snip ...
+$ 
+$ 
+$ 
+$ dsub /bin/hostname -- -f
+6726366
+```
+
+There are many options to the `dsub` command. Most usefull are probably `--JobName` and `--JobGroup`, `--Site` and `--Parametric`. As usual, you can check all available options by issuing the commande `dsub -h`.
+
+You can also specify your own JDL file (or even inline) with the `--JDL` option. Additionnally, if the default generated DJL doesn't fit your needs, you can customize it by placing your own version in your COMDIRAC configuration file profile with the `jdl` variable. Here is an example where all jobs submitted will require ten hours maximum CPU time by default:
+```ini
+[frangrilles_user]
+group_name = frangrilles_user
+jdl = [CPUTime = 36000; OutputSandbox = {"std.out","std.err"};]
+```
+
+# Retrieving Job Output
+
+Once the job is finished, you can easily get its ouput from DIRAC server:
+```bash
+$ doutput 6726366
+$ cat 6726366/std.out 
+grid103.lal.in2p3.fr
+```
