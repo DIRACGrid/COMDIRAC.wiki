@@ -53,6 +53,13 @@ $
 $ dsub /bin/hostname -- -f
 6726366
 ```
+* in case you don't supply an executable as an arguement on the command line, `dsub` will read a scritp content on the standard input:
+```bash
+$ dsub
+echo Hello from `/bin/hostname -f`
+<Ctrl+D>
+6728192
+```
 
 There are many options to the `dsub` command. Most usefull are probably `--JobName` and `--JobGroup`, `--Site` and `--Parametric`. As usual, you can check all available options by issuing the commande `dsub -h`.
 
