@@ -1,5 +1,3 @@
-**Work in Progress**
-
 COMDIRAC provide a complete set of commands for Data manipulation through the DIRA FileCatalog (FC).
 
 # DCommands Working Directory
