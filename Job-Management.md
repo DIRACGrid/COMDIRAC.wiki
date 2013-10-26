@@ -57,7 +57,7 @@ $ dsub /bin/hostname -- -f
 ```bash
 $ dsub
 echo Hello from `/bin/hostname -f`
-<Ctrl+D>
+... finish with <Ctrl+D> ...
 6728192
 ```
 
@@ -75,6 +75,14 @@ jdl = [CPUTime = 36000; OutputSandbox = {"std.out","std.err"};]
 Once the job is finished, you can easily get its ouput from DIRAC server:
 ```bash
 $ doutput 6726366
+# 
 $ cat 6726366/std.out 
 grid103.lal.in2p3.fr
 ```
+
+# Other Job Management
+
+Several additional commands are available:
+* `dinput` - retrieve InputSandbox (and optionally JDL file) of a given job
+* `dlogging` - print status history of a given job
+* `dkill` - delete a job
