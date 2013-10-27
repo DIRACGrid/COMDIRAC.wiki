@@ -4,6 +4,7 @@ Welcome to the COMDIRAC wiki!
 
 * [Client Installation and Configuration](wiki/Client-Installation-and-Configuration)
 * [Data Management](wiki/Data-Management)
+* [Job Management](wiki/Job-Management)
 
 # Request for comments
 
