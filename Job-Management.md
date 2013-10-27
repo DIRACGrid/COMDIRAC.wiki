@@ -1,4 +1,4 @@
-**Work in progress**
+**New in v0r4**
 
 COMDIRAC job management commands are designed to ease day to day use of the DIRAC Workload Management System. Many of these commands are inspired from cluster batch systems (such as Torque or Slurm).
 
