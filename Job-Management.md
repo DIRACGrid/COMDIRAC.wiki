@@ -6,7 +6,7 @@ COMDIRAC job management commands are designed to ease day to day use of the DIRA
 
 After [Session Initialization](Client-Installation-and-Configuration#session-initialization), you have a valid local proxy that allows you to connect to DIRAC servers.
 
-There are 2 alternative commands to submit jobs: `dsubmit` and `dsub`. The `dsub` command is similar in semantics to the DIRAV `dirac-wms-job-submit` command, the submission works as following:
+There are 2 alternative commands to submit jobs: `dsubmit` and `dsub`. The `dsub` command is similar in semantics to the DIRAC `dirac-wms-job-submit` command, the submission works as following:
 
 ```bash
 $ dsub user_job.jdl
