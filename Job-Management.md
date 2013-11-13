@@ -4,18 +4,27 @@ COMDIRAC job management commands are designed to ease day to day use of the DIRA
 
 # Job submission
 
-After [Session Initialization](Client-Installation-and-Configuration#session-initialization), you have a valid local proxy that allows you t oconnect to DIRAC servers.
+After [Session Initialization](Client-Installation-and-Configuration#session-initialization), you have a valid local proxy that allows you to connect to DIRAC servers.
 
-Let'submit your first COMDIRAC job with the `dsub` command:
+There are 2 alternative commands to submit jobs: `dsubmit` and `dsub`. The `dsub` command is similar in semantics to the DIRAV `dirac-wms-job-submit` command, the submission works as following:
+
 ```bash
-$ dsub /bin/hostname
+$ dsub user_job.jdl
 6723938
 ```
-The `dsub` command has done two things:
+
+where the user_job.jdl is the standard DIRAC job description file.
+
+The dsubmit command has different semantics as described in the following. Let'submit your first COMDIRAC job with the `dsubmit` command:
+```bash
+$ dsubmit /bin/hostname
+6723938
+```
+The `dsubmit` command has done two things:
 * build a JDL formatted file describing your job
 * submit this JDL to the DIRAC WMS, along with needed files (executable, eventually input sanbox, ...)
 
-When the job is submitted, `dsub` prints its JobID on the terminal.
+When the job is submitted, `dsubmit` prints its JobID on the terminal.
 
 You can ask the server to print a list of active jobs with the `dstat` command:
 ```bash
@@ -36,11 +45,11 @@ If you don't see any job in the list, it is probably because the job we just lau
 ```
 Here, we see a list of recent jobs (10 day by default, but you can change this with the `--jobDate` command line option).
 
-Back to the `dsub` command. In the previous example, we used `/bin/hostname` as an argument. The first argument to `dsub` is the executable, optionnally followed by executable's arguments. There are a few things to note about the executable and its arguments:
-* `dsub` will send executable file within the InpusSandbox if it is a relative path (not beginning wuth `/`), or if the `--ForceExecUpload` flag is used. Otherwise, an absolute path indicates that the (eventually) locally present command will be used on the Grid Worker Node.
-* You may want to issue a command with arguments that begin with `-` ot `--`. Without precaution, `dsub` will try to parse them as its own arguments. To avoid this, you can place `--` alone before the executable's options on the commandline. Example:
+Back to the `dsubmit` command. In the previous example, we used `/bin/hostname` as an argument. The first argument to `dsubmit` is the executable, optionally followed by executable's arguments. There are a few things to note about the executable and its arguments:
+* `dsubmit` will send executable file within the InputSandbox if it is a relative path (not beginning with `/`), or if the `--ForceExecUpload` flag is used. Otherwise, an absolute path indicates that the (eventually) locally present command will be used on the Grid Worker Node.
+* You may want to issue a command with arguments that begin with `-` ot `--`. Without precaution, `dsubmit` will try to parse them as its own arguments. To avoid this, you can place `--` alone before the executable's options on the commandline. Example:
 ```bash
-$ dsub /bin/hostname -f
+$ dsubmit /bin/hostname -f
 Error when parsing command line arguments: option -f not recognized 
   Submit jobs to DIRAC WMS
 Usage:
@@ -50,20 +59,20 @@ Arguments:
 $ 
 $ 
 $ 
-$ dsub /bin/hostname -- -f
+$ dsubmit /bin/hostname -- -f
 6726366
 ```
-* in case you don't supply an executable as an arguement on the command line, `dsub` will read a scritp content on the standard input:
+* in case you don't supply an executable as an argument on the command line, `dsubmit` will read a script content on the standard input:
 ```bash
-$ dsub
+$ dsubmit
 echo Hello from `/bin/hostname -f`
 ... finish with <Ctrl+D> ...
 6728192
 ```
 
-There are many options to the `dsub` command. Most usefull are probably `--JobName` and `--JobGroup`, `--Site` and `--Parametric`. As usual, you can check all available options by issuing the commande `dsub -h`.
+There are many options to the `dsubmit` command. Most usefull are probably `--JobName` and `--JobGroup`, `--Site` and `--Parametric`. As usual, you can check all available options by issuing the commande `dsubmit -h`.
 
-You can also specify your own JDL file (or even inline) with the `--JDL` option. Additionnally, if the default generated DJL doesn't fit your needs, you can customize it by placing your own version in your COMDIRAC configuration file profile with the `jdl` variable. Here is an example where all jobs submitted will require ten hours maximum CPU time by default:
+You can also specify your own JDL file (or even inline) with the `--JDL` option. Additionnally, if the default generated JDL doesn't fit your needs, you can customize it by placing your own version in your COMDIRAC configuration file profile with the `jdl` variable. Here is an example where all jobs submitted will require ten hours maximum CPU time by default:
 ```ini
 [frangrilles_user]
 group_name = frangrilles_user
