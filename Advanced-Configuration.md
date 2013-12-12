@@ -1,6 +1,6 @@
-h1. Data Management
+# Data Management
 
-h2. Automatic Replication
+## Automatic Replication
 
 The `drepl` command can be used with the `-D` argument to specify a destination Storage Element. However, this can become tideous when there is a need of multiple replicas across multiple SEs.
 
@@ -16,9 +16,9 @@ The default behaviour is to create replicas on every SE listed in `replications_
 * `first(<num>)`: select the first "num" SEs from the list
 * `random(<num>)`: randomly choose "num" SEs from the list
 
-h1. Job Management
+# Job Management
 
-h2. JDL customization
+## JDL customization
 
 The dsub command usually generates a JDL for submitting to DIRAC on the fly. It uses by default a very simple setup. Users can change this setup with the `--JDL` commandline option.
 
@@ -37,7 +37,7 @@ default_jdl=/home/pigay/.dirac/frangrilles.jdl
 ...
 ```
 
-h2. Display Custom Columns in `dstat`
+## Display Custom Columns in `dstat`
 
 `dstat` has a commandline option that allows to specify which job fields are to be displayed.
 
