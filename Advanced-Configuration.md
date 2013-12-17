@@ -22,18 +22,18 @@ The default behaviour is to create replicas on every SE listed in `replications_
 
 The dsub command usually generates a JDL for submitting to DIRAC on the fly. It uses by default a very simple setup. Users can change this setup with the `--JDL` commandline option.
 
-A custom default JDL can be set in the `~/.dirac/dcommands.conf` configuration file (or session-wise with the `dsetenv` command) by setting the `default_jdl` option.
+A custom default JDL can be set in the `~/.dirac/dcommands.conf` configuration file (or session-wise with the `dsetenv` command) by setting the `jdl` option.
 
 For example, if you want to avoid running jobs at some site for the current session, you do this with:
 ```bash
-$ dsetenv default_jdl="[OutputSandbox = {\"std.out\",\"std.err\"}; BannedSite = \"Some.Faulty.Site\"]"
+$ dsetenv jdl="[OutputSandbox = {\"std.out\",\"std.err\"}; BannedSite = \"Some.Faulty.Site\"]"
 ```
 
-Alternatively, as with the `--JDL` commandline option, you can set `default_jdl` option to the absolute path of a JDL formatted file. Example in `~/.dirac/dcommands.conf`:
+Alternatively, as with the `--JDL` commandline option, you can set `jdl` option to the absolute path of a JDL formatted file. Example in `~/.dirac/dcommands.conf`:
 ```ini
 [frangrilles_user]
 ...
-default_jdl=/home/pigay/.dirac/frangrilles.jdl
+jdl=/home/pigay/.dirac/frangrilles.jdl
 ...
 ```
 
