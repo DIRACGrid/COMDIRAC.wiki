@@ -70,7 +70,7 @@ group_name = frangrilles_user
 jdl = [CPUTime = 36000; OutputSandbox = {"std.out","std.err"};]
 ```
 
-**New in v0r8:**
+_New in v0r8:_
 
 When you submit a job with an interpreted script (shell, Python, etc.), you can insert JDL directives directly inside of your script with specially formatted comment lines. `dsub` command will parse the lines beginning with `#JDL ` (notice the white space after JDL) and include the followin of the line in the DIRAC JDL generated for the job. For example:
 ```bash
@@ -103,6 +103,16 @@ $ doutput 6726366
 $ cat 6726366/std.out 
 grid103.lal.in2p3.fr
 ```
+
+_New in v0r7:_
+
+You can alternatively download output from all jobs in a group (`JobGroup` JDL directive) with the command:
+
+```bash
+doutput -g <group name>
+```
+
+In this mode, and if all jobs in the group will have _output files with different file names_, it is generally more convenient to avoid to have one directory by job retrieved. For this, you can add the `-n` flag to download all output files within the current directory.
 
 # Other Job Management
 
