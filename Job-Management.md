@@ -70,6 +70,30 @@ group_name = frangrilles_user
 jdl = [CPUTime = 36000; OutputSandbox = {"std.out","std.err"};]
 ```
 
+**New in v0r8:**
+
+When you submit a job with an interpreted script (shell, Python, etc.), you can insert JDL directives directly inside of your script with specially formatted comment lines. `dsub` command will parse the lines beginning with `#JDL ` (notice the white space after JDL) and include the followin of the line in the DIRAC JDL generated for the job. For example:
+```bash
+#! /bin/bash
+
+#JDL StdError = std_%s.err
+#JDL StdOutput = std_%s.out
+#JDL OutputSandbox={"std_%s.out","std_%s.err"}
+#JDL Arguments="%s"
+#JDL JobName = param_%s
+#JDL JobGroup = myparametric
+#JDL ParameterStart = 1
+#JDL ParameterStep = 1
+#JDL Parameters = 2
+
+echo command line: \"$@\"
+/bin/hostname
+/bin/date
+
+```
+
+This is especially useful as it allows you to store your job conifugration within the payload script itself.
+
 # Retrieving Job Output
 
 Once the job is finished, you can easily get its ouput from DIRAC server:
