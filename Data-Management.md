@@ -1,4 +1,4 @@
-COMDIRAC provide a complete set of commands for Data manipulation through the DIRA FileCatalog (FC).
+COMDIRAC provide a complete set of commands for Data manipulation through the DIRAC FileCatalog (FC).
 
 Data management commands are strongly inspired from [iRODS](http://www.irods.org) ICommands.
 
