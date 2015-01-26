@@ -6,7 +6,7 @@ Data management commands are strongly inspired from [iRODS](http://www.irods.org
 
 After [Session Initialization](Client-Installation-and-Configuration#session-initialization), your environment has a working directory option used to store the path inside the FileCatalog you can use to specify relative paths. These relative paths aren't to be confused with relative paths from your operating shell.
 
-THere are two commands associated with your FileCatalog working directory:
+There are two commands associated with your FileCatalog working directory:
 * `dpwd` - same as shell `pwd` commands for FileCatalog context
 * `dcd` - change your FileCatalog working directory 
 
@@ -136,7 +136,27 @@ File /vo.france-grilles.fr/user/p/pgay/tutorial/file3 successfully downloaded
 $ # succeeded: local /tmp/file1 was overwritten
 ```
 
-As you have noticed, we also introduced a `drm` command that can delete files from the FileCatalog and all Storage Elements where it is put.
+As you have noticed, we also introduced a `drm` command that can delete files from the FileCatalog and all Storage Elements where it is put. 
+You can remove several files in one command by giving the names in the command line:
+
+```
+$ drm file1 file2 file3
+```
+
+Or you can save a list file names in a file, for example, the output of dfind command, and pass this file name as an argument:
+
+```
+$ dfind /vo.france-grilles.fr/user/p/pgay/tutorial > tutorial.files
+$ drm -F tutorial.files
+```
+
+One can remove a whole directory recursively with contained files and subdirectories:
+
+```
+$ drm -r /vo.france-grilles.fr/user/p/pgay/tutorial
+```
+
+Be careful as this can be a lengthy operation as removing files on the grid is quite complex because all the physical replicas on distributed storage elements must be deleted.
 
 # Destination Storage Element
 
@@ -211,7 +231,26 @@ $ dls -L
 $ # ok
 ```
 
-**Note:** At the moment, there is no "recursive" options for `drm` or `drmdir`. 
+You can remove several files in one command by giving the names in the command line:
+
+```
+$ drm file1 file2 file3
+```
+
+Or you can save a list of file names in a file, for example, the output of dfind command, and pass this file name as an argument to drm:
+
+```
+$ dfind /vo.france-grilles.fr/user/p/pgay/tutorial > tutorial.files
+$ drm -F tutorial.files
+```
+
+One can remove a whole directory recursively with contained files and subdirectories:
+
+```
+$ drm -r /vo.france-grilles.fr/user/p/pgay/tutorial
+```
+
+Be careful as this can be a lengthy operation as removing files on the grid is quite complex because all the physical replicas on distributed storage elements must be deleted.
 
 # Managing ACLs
 
@@ -233,3 +272,9 @@ $ dls -l
 -rwx------ 0 pgay frangrilles_user 10 2013-05-14 14:20:08 file3
 ```
 
+Usual equivalent of chown and chgrp commands are also available:
+
+```
+$ dchown vhamar file1
+$ dchgrp dirac_user file2 
+```
