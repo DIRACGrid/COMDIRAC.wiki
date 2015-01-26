@@ -38,7 +38,7 @@ Here, we see a list of recent jobs (10 day by default, but you can change this w
 
 Back to the `dsub` command. In the previous example, we used `/bin/hostname` as an argument. The first argument to `dsub` is the executable, optionally followed by executable's arguments. There are a few things to note about the executable and its arguments:
 * `dsub` will send executable file within the InputSandbox if it is a relative path (not beginning with `/`), or if the `--ForceExecUpload` flag is used. Otherwise, an absolute path indicates that the (eventually) locally present command will be used on the Grid Worker Node.
-* You may want to issue a command with arguments that begin with `-` ot `--`. Without precaution, `dsub` will try to parse them as its own arguments. To avoid this, you can place `--` alone before the executable's options on the commandline. Example:
+* You may want to issue a command with arguments that begin with `-` or `--`. Without precaution, `dsub` will try to parse them as its own arguments. To avoid this, you can place `--` alone before the executable's options on the commandline. Example:
 ```bash
 $ dsub /bin/hostname -f
 Error when parsing command line arguments: option -f not recognized 
