@@ -62,4 +62,4 @@ The file1 has a new inherited metadatum Version, no DataType, and its own metada
 Looking for files 
 @@@@@@@@@@@@@@@@@@
 
-The metadata defined so far can be regarded as file or directory annotations. It can not be used to find files with certain properties. In order to do that some metadata can be defined as being _index_
+The metadata defined so far can be regarded as file or directory annotations. It can not be used to find files with certain properties. In order to do that some metadata can be defined as being *index*
