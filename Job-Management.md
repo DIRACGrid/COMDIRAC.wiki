@@ -101,8 +101,6 @@ $ cat 6726366/std.out
 grid103.lal.in2p3.fr
 ```
 
-_New in v0r7:_
-
 You can alternatively download output from all jobs in a group (`JobGroup` JDL directive) with the command:
 
 ```bash
