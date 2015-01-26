@@ -12,6 +12,11 @@ Metadata is defined in a form of key=value pairs, where the value can be an arbi
   $ dpwd
   /vo.formation.idgrilles.fr/user/a/atsareg/tutorial
   $ dls -l
+
+Looking for files 
+@@@@@@@@@@@@@@@@@@
+
+The metadata defined so far can be regarded as file or directory annotations. It can not be used to find files with certain properties. In order to do that some metadata can be defined as being _index_
   /vo.formation.idgrilles.fr/user/a/atsareg/tutorial:
   -rwxrwxr-x 1 atsareg dirac_user 718 2015-01-26 23:09:29 file1
   -rwxrwxr-x 1 atsareg dirac_user 256 2015-01-26 23:10:44 file2
