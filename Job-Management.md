@@ -1,4 +1,3 @@
-**New in v0r4**
 
 COMDIRAC job management commands are designed to ease day to day use of the DIRAC Workload Management System. Many of these commands are inspired from cluster batch systems (such as Torque or Slurm).
 
@@ -70,8 +69,6 @@ group_name = frangrilles_user
 jdl = [CPUTime = 36000; OutputSandbox = {"std.out","std.err"};]
 ```
 
-_New in v0r8:_
-
 When you submit a job with an interpreted script (shell, Python, etc.), you can insert JDL directives directly inside of your script with specially formatted comment lines. `dsub` command will parse the lines beginning with `#JDL ` (notice the white space after JDL) and include the followin of the line in the DIRAC JDL generated for the job. For example:
 ```bash
 #! /bin/bash
@@ -92,7 +89,7 @@ echo command line: \"$@\"
 
 ```
 
-This is especially useful as it allows you to store your job conifugration within the payload script itself.
+This is especially useful as it allows you to store your job configuration within the payload script itself.
 
 # Retrieving Job Output
 
