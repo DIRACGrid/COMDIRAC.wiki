@@ -23,3 +23,19 @@ Metadata is defined in a form of key=value pairs, where the value can be an arbi
   $ dmeta ls file1
   Year=2015
  
+We can add some metadata to the directory containing files and check it afterwards::
+
+  $ dmeta add . DataType=tutorial
+  $ dmeta ls .
+  DataType=tutorial
+
+Now let us see what is the metadata associated with the files that we have updated above::
+
+  $ dmeta ls file1
+  DataType=tutorial
+  Year=2014
+  $ dmeta ls file2
+  DataType=tutorial
+  Year=2015
+
+As you can see, the files inherited the metadata of their directory.  
