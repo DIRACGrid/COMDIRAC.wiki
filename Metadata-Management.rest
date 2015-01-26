@@ -39,3 +39,22 @@ Now let us see what is the metadata associated with the files that we have updat
   Year=2015
 
 As you can see, the files inherited the metadata of their directory.  
+
+Removing metadata
+@@@@@@@@@@@@@@@@@@
+
+The removal of the metadata is quite straightforward::
+
+  $ dmeta rm file2 Year
+  $ dmeta ls file2
+  DataType=tutorial
+
+The file2 now has only metadata inherited from its directory. The directory metadata is removed in the same way::
+
+  $ dmeta rm . DataType
+  $ dmeta add . Version=1.0
+  $ dmeta ls file1
+  Version=1.0
+  Year=2014
+
+The file1 has a new inherited metadatum Version, no DataType, and its own metadatum Year.
