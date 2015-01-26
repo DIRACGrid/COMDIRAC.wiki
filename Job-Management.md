@@ -63,7 +63,7 @@ echo Hello from `/bin/hostname -f`
 
 There are many options to the `dsub` command. Most usefull are probably `--JobName` and `--JobGroup`, `--Site` and `--Parametric`. As usual, you can check all available options by issuing the command `dsub -h`.
 
-You can also specify your own JDL file (or even inline) with the `--JDL` option. Additionnally, if the default generated JDL doesn't fit your needs, you can customize it by placing your own version in your COMDIRAC configuration file profile with the `jdl` variable. Here is an example where all jobs submitted will require ten hours maximum CPU time by default:
+You can also specify your own JDL file (or even inline) with the `--JDL` option. Additionally, if the default generated JDL doesn't fit your needs, you can customize it by placing your own version in your COMDIRAC configuration file profile with the `jdl` variable. Here is an example where all jobs submitted will require ten hours maximum CPU time by default:
 ```ini
 [frangrilles_user]
 group_name = frangrilles_user
