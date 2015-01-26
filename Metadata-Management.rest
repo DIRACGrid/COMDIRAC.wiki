@@ -5,3 +5,21 @@ The DIRAC File Catalog allows user to associate any metadata with files and dire
 
 Adding metadata
 @@@@@@@@@@@@@@@@@
+
+Metadata is defined in a form of key=value pairs, where the value can be an arbitrary string. The metadata is added to a given file with the following commands::
+  
+  $ # Check the current directory and its contents
+  $ dpwd
+  /vo.formation.idgrilles.fr/user/a/atsareg/tutorial
+  $ dls -l
+  /vo.formation.idgrilles.fr/user/a/atsareg/tutorial:
+  -rwxrwxr-x 1 atsareg dirac_user 718 2015-01-26 23:09:29 file1
+  -rwxrwxr-x 1 atsareg dirac_user 256 2015-01-26 23:10:44 file2
+  -rwxrwxr-x 1 atsareg dirac_user 483 2015-01-26 23:11:09 file3
+  $ # Add some metadata to the files 
+  $ dmeta add file1 Year=2015
+  $ dmeta add file2 Year=2014
+  $ # Check the metadata associated with a file
+  $ dmeta ls file1
+  Year=2015
+ 
