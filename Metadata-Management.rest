@@ -59,7 +59,29 @@ The file2 now has only metadata inherited from its directory. The directory meta
 
 The file1 has a new inherited metadatum Version, no DataType, and its own metadatum Year.
 
-Looking for files 
+Metadata indices 
 @@@@@@@@@@@@@@@@@@
 
-The metadata defined so far can be regarded as file or directory annotations. It can not be used to find files with certain properties. In order to do that some metadata can be defined as being *index*
+The metadata defined so far can be regarded as file or directory annotations. It can not be used to find files with certain properties. In order to do that some metadata can be defined as being *index*. It means that this metadata can be used in queries for files. The indices are defined in the following way::
+
+  $ # Define a new integer type index for files called Year
+  $ dmeta -i f Year=int
+  $ # Define a new string type index for directories called DataType
+  $ dmeta -i d DataType=string 
+
+The indices are defined separately for files and directories. If metadata with the same name as the index name is already defined, it will be indexed, i.e. it will become searchable. The same rule applies as for the ordinary non-indexed metadata: subdirectories and files inherit the indices of their directories. In particular, files are inheriting metadata and indices of all the directories above them.
+
+It is important to note that indices are a powerful tool to classify the user data. However, for efficiency reasons, the number of defined indices should be kept as small as reasonable for the given community of users utilizing the given DIRAC File Catalog service. Therefore, normal users usually are not granted privileges to add new indices. If they really need some, they should ask the community administrator who has the appropriate rights.
+
+The already available indices can be looked up as::
+
+  $ dmeta -I
+       FileMetaFields : {'Year': 'INT'}
+  DirectoryMetaFields : {'DataType': 'VARCHAR(128)'}   
+
+Searching for files
+@@@@@@@@@@@@@@@@@@@@
+
+Now that the indices are defined and populated, we can look for files with given properties. For example::
+
+  
