@@ -121,3 +121,5 @@ Some standard file metadata can be used in order to make queries more specific. 
   $ # Find files having replica in the DIRAC-USER storage element
   $ dfind . SE=DIRAC-USER
   /vo.formation.idgrilles.fr/user/a/atsareg/tutorial/file1
+
+More searching criteria is planned to be added to the DIRAC File Catalog.
