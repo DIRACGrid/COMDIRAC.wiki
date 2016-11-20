@@ -41,7 +41,7 @@ dconfig --guess
 ```
 This will create a profile for each of your groups. You can then customize each profile following your needs. 
 
-New in v0r17: sometimes, section names configured by `dconfig --guesss` are not very handy. Renaming them is not always a perfect solution. You can now configure aliases for each section. For example:
+New in v0r17: sometimes, section names configured by `dconfig --guesss` are not very handy. Renaming them is not always a perfect solution. You can now configure aliases for each section. For example, if you want to refer indifferently `dirac` or `du` for configured section `dirac_user`, you can write the following:
 ```INI
 [dirac_user]
 aliases = dirac,du
