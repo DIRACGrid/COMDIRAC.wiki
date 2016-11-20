@@ -39,7 +39,14 @@ You can also ask `dconfig` command to generate very basic profiiles based on DIR
 ```
 dconfig --guess
 ```
-This will create a profile for each of your groups. You can then customize each profile following your needs.
+This will create a profile for each of your groups. You can then customize each profile following your needs. 
+
+New in v0r17: sometimes, section names configured by `dconfig --guesss` are not very handy. Renaming them is not always a perfect solution. You can now configure aliases for each section. For example:
+```
+[dirac_user]
+aliases = dirac,du
+...
+```
 
 There are many options to configure in the `dcommands.conf` file. We will see some of them in the following.
 
